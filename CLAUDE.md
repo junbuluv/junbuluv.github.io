@@ -152,6 +152,33 @@ Path aliases (`tsconfig.json`): `@components/*`, `@layouts/*`, `@content/*`,
   4:5 box upscales it. Re-export from a high-res original (e.g. `sips` on
   macOS) rather than upscaling the existing file.
 
+## Ponytail
+
+- Keep to the existing grain: content in `src/content/`, Tailwind tokens, no new JS or dependencies.
+- Never cut: extending `src/content/config.ts` before adding a field, updating `public/sitemap.xml` and canonicals when
+  a page or PDF URL changes, and `npm run typecheck` plus `npm run build` before any deploy.
+- `shortcut:` comments are allowed here as the one exception to "comments: rare". `/ponytail-debt` reads them.
+
+## Impeccable (design skill)
+
+- Installed at project scope from <https://github.com/pbakaus/impeccable>
+  (engine v0.1.18): skill in `.claude/skills/impeccable/`, subagents in
+  `.claude/agents/impeccable-*.md`, config in `.impeccable/config.json`
+  (telemetry **off** for this repo). Commands are `/impeccable <polish|audit|
+  critique|…>`. Run `/impeccable init` once to write `PRODUCT.md`, and
+  `/impeccable document` to capture the navy/oxford system in `DESIGN.md`.
+- The design hook (SessionStart, PostToolUse `Edit|Write`, Stop →
+  `scripts/impeccable hook`) sits in `.claude/settings.local.json`, so it is
+  per-machine, not shared via git. It runs outside model approval;
+  `/impeccable doctor` checks it and `npx impeccable update` upgrades it.
+- The 17 MB engine binary under `.claude/skills/impeccable/scripts/bin/` is
+  gitignored; on a fresh clone the launcher downloads it (sha256-checked) into
+  `~/.impeccable/bin/`.
+- The navy/oxford serif identity above is deliberate: steer `/impeccable`
+  commands to that system rather than letting them re-theme the site. `.astro`
+  files only get the regex rules; `npx impeccable detect dist/` scans the
+  rendered pages.
+
 ## Companion docs
 
 - `AGENTS.md` — AI-agent collaboration conventions + verify-before-deploy.
@@ -167,4 +194,5 @@ Path aliases (`tsconfig.json`): `@components/*`, `@layouts/*`, `@content/*`,
 - `node_modules/`, `dist/`, `.astro/` — Node + Astro output
 - `preview*.png`, `.DS_Store`, `.playwright-mcp/` — local artifacts
 - `.superpowers/` — Visual Companion brainstorm mockups (session-local)
+- `.claude/skills/impeccable/scripts/bin/`, `.impeccable/` runtime state — Impeccable engine + caches (the block in `.gitignore` lists which `.impeccable/` files stay tracked)
 - `scholarship_application_2026-2027/` — private personal documents (W-2s etc.); never commit
