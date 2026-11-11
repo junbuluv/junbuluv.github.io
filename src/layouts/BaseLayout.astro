@@ -8,7 +8,8 @@ interface Props {
   description: string;
   keywords?: string;
   canonical: string;
-  active: 'main' | 'research' | 'teaching' | 'contact';
+  // Omitted on pages outside the nav (404).
+  active?: 'main' | 'research' | 'teaching' | 'contact';
   ogImage?: string;
 }
 
@@ -21,11 +22,12 @@ const {
   ogImage = 'https://junbuluv.github.io/headshot.jpg',
 } = Astro.props;
 
+// Root-absolute so the nav also works from the 404 page at a nested path.
 const nav = [
-  { key: 'main', label: 'Main', href: 'index.html' },
-  { key: 'research', label: 'Research', href: 'research.html' },
-  { key: 'teaching', label: 'Teaching', href: 'teaching.html' },
-  { key: 'contact', label: 'Contact', href: 'contact.html' },
+  { key: 'main', label: 'Main', href: '/index.html' },
+  { key: 'research', label: 'Research', href: '/research.html' },
+  { key: 'teaching', label: 'Teaching', href: '/teaching.html' },
+  { key: 'contact', label: 'Contact', href: '/contact.html' },
 ] as const;
 ---
 
@@ -57,15 +59,32 @@ const nav = [
     />
     <title>{title}</title>
     <ClientRouter />
+    <!-- Without scripts the reveal observer and abstract toggles never run,
+         so show everything. shortcut: covers scripts disabled, not a script
+         that fails to load; upgrade if the bundle ever moves off-origin. -->
+    <noscript>
+      <style is:inline>
+        /* !important: the bundled stylesheet loads after this block. */
+        .reveal { opacity: 1 !important; transform: none !important; }
+        .abstract-wrapper .abstract-content { grid-template-rows: 1fr !important; opacity: 1 !important; }
+        .abstract-toggle { display: none; }
+      </style>
+    </noscript>
     <slot name="head" />
   </head>
   <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-paper-card focus:px-3 focus:py-2"
+    >
+      Skip to content
+    </a>
     <header class="sticky top-0 z-50 bg-navy">
       <nav
         class="mx-auto flex max-w-content flex-col items-center gap-2 px-6 py-3 sm:flex-row sm:justify-between sm:gap-0 sm:py-4"
       >
         <div class="shrink-0 whitespace-nowrap text-[1.15rem] font-bold text-white">
-          <a href="index.html" class="text-inherit no-underline hover:no-underline">Jun Yoo</a>
+          <a href="/index.html" class="text-inherit no-underline hover:no-underline">Jun Yoo</a>
         </div>
         <ul class="flex list-none gap-4 sm:gap-6">
           {
@@ -89,11 +108,11 @@ const nav = [
       </nav>
     </header>
 
-    <main class="mx-auto max-w-content px-6">
+    <main id="main" class="mx-auto max-w-content px-6">
       <slot />
     </main>
 
-    <footer class="mx-auto max-w-content px-6 py-8 text-center text-[0.85rem] text-[#999]">
+    <footer class="mx-auto max-w-content px-6 py-8 text-center text-[0.85rem] text-ink-soft">
       <p>&copy; 2026 Jun Yoo</p>
     </footer>
 

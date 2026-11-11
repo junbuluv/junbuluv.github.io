@@ -90,7 +90,25 @@
   }
 
   .abstract-toggle:hover {
-    @apply text-ink-hover;
+    @apply text-ink;
+  }
+}
+
+/* Print: sections not yet scrolled into view and collapsed abstracts would
+   otherwise print blank. */
+@media print {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .abstract-wrapper .abstract-content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .abstract-toggle {
+    display: none;
   }
 }
 

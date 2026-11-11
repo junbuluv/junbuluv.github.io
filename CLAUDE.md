@@ -27,8 +27,8 @@ Path aliases (`tsconfig.json`): `@components/*`, `@layouts/*`, `@content/*`,
 
 ## Where things live
 
-- Pages: `src/pages/{index,research,teaching,contact}.astro`
-- Layout: `src/layouts/BaseLayout.astro` (nav + footer + SEO + JSON-LD slot + `<ClientRouter />`)
+- Pages: `src/pages/{index,research,teaching,contact}.astro`, plus `404.astro` (served by GitHub Pages for unknown URLs; not in the nav or sitemap)
+- Layout: `src/layouts/BaseLayout.astro` (skip link + nav + footer + SEO + JSON-LD slot + `<ClientRouter />`). Nav links are root-absolute so they work from the 404 page. A `<noscript>` block and the `@media print` rule in `global.css` force `.reveal` content and abstracts visible; keep both in step if the reveal classes change.
 - Content collections:
   - `src/content/papers/<slug>.json` — papers; `research.html` groups them by `section` (`Job Market Paper` | `Working Papers` | `Work in Progress`, mirroring the CV) and orders each group by `order`. The homepage job-market notice links the `Job Market Paper` entry.
   - `src/content/presentations/<slug>.json` — talks; the index "What's new" feed pulls current-year talks from here (Brown Bag venues are filtered out).
