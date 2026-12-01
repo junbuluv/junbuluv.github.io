@@ -90,7 +90,9 @@ Path aliases (`tsconfig.json`): `@components/*`, `@layouts/*`, `@content/*`,
   "What's new" feed — but **only if its `year` equals the current calendar
   year**. The feed is scoped to the current year (resolved at build time via
   `new Date().getFullYear()`, so it auto-rolls on the next deploy each year),
-  capped at 8 items, and grouped under a single year heading.
+  capped at 8 items, and grouped under a single year heading. Talks sort
+  newest first by `date` (ISO, month precision is fine: `"2026-12"`);
+  undated talks go last, and awards follow the talks.
 - Adding an award → JSON in `src/content/awards/<slug>.json`. `year` is a
   string ("2026", "2026–2027", "2023, 2025"). Awards are **opt-in** for the
   homepage feed: set `"includeInFeed": true` to surface one (default is
