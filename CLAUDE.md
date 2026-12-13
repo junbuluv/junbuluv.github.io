@@ -38,7 +38,7 @@ Path aliases (`tsconfig.json`): `@components/*`, `@layouts/*`, `@content/*`,
 - Site-wide data module: `src/data/profiles.ts` — single source of truth for LinkedIn/GitHub URLs (`profiles` drives `rel="me"`, JSON-LD `sameAs`, and the contact page list). `jmpLink` is the hosted JMP PDF, shown first on the contact page but deliberately kept out of `profiles` (a file, not an identity).
 - Static assets (served at site root): `public/cv.pdf`,
   `public/jmp.pdf` (the job market paper, linked from the homepage notice, `research.html`, and the contact page; replace the file to ship a new version),
-  `public/credit-guarantees.pdf` and `public/debtor-protection.pdf` (working-paper drafts linked from `research.html` via each paper's `url`),
+  `public/credit-guarantees.pdf` (working-paper draft linked from `research.html` via the paper's `url`; the debtor-protection draft is deliberately not hosted, decided 2026-12-13),
   `public/headshot.jpg`, `public/favicon.svg`, `public/robots.txt`,
   `public/sitemap.xml`, `public/.nojekyll`, `public/google*.html`.
 - CV LaTeX source: `cv.tex` at repo root. `npm run build:cv` runs `pdflatex`
