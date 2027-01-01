@@ -31,8 +31,8 @@ Path aliases (`tsconfig.json`): `@components/*`, `@layouts/*`, `@content/*`,
 - Layout: `src/layouts/BaseLayout.astro` (skip link + nav + footer + SEO + JSON-LD slot + `<ClientRouter />`). Nav links are root-absolute so they work from the 404 page. A `<noscript>` block and the `@media print` rule in `global.css` force `.reveal` content and abstracts visible; keep both in step if the reveal classes change.
 - Content collections:
   - `src/content/papers/<slug>.json` — papers; `research.html` groups them by `section` (`Job Market Paper` | `Working Papers` | `Work in Progress`, mirroring the CV) and orders each group by `order`. The homepage job-market notice links the `Job Market Paper` entry.
-  - `src/content/presentations/<slug>.json` — talks; the index "What's new" feed pulls current-year talks from here (Brown Bag venues are filtered out).
-  - `src/content/awards/<slug>.json` — fellowships/honors; only awards with `"includeInFeed": true` (and a year spanning the current year) appear in What's new.
+  - `src/content/presentations/<slug>.json` — talks; the index "What's new" feed pulls this year's and last year's talks from here (Brown Bag venues are filtered out).
+  - `src/content/awards/<slug>.json` — fellowships/honors; only awards with `"includeInFeed": true` (and a year span that includes this year or last year) appear in What's new.
   - `src/content/teaching/<slug>.json` — courses; `teaching.html` groups by `institution`.
   - `src/content/materials/<slug>.json` — job-market documents (CV today; research/teaching statements later). The homepage's "Latest version" stamp reads `materials/cv.json` → `updated`.
 - Site-wide data module: `src/data/profiles.ts` — single source of truth for LinkedIn/GitHub URLs (`profiles` drives `rel="me"`, JSON-LD `sameAs`, and the contact page list). `jmpLink` is the hosted JMP PDF, shown first on the contact page but deliberately kept out of `profiles` (a file, not an identity).
@@ -88,18 +88,19 @@ Path aliases (`tsconfig.json`): `@components/*`, `@layouts/*`, `@content/*`,
 - Adding a talk → drop a JSON file in `src/content/presentations/<slug>.json`.
   It will appear under the matched paper on `/research.html` and (unless the
   venue contains "Brown Bag" — those are filtered) in the homepage
-  "What's new" feed — but **only if its `year` equals the current calendar
-  year**. The feed is scoped to the current year (resolved at build time via
-  `new Date().getFullYear()`, so it auto-rolls on the next deploy each year),
-  capped at 8 items, and grouped under a single year heading. Talks sort
-  newest first by `date` (ISO, month precision is fine: `"2026-12"`);
-  undated talks go last, and awards follow the talks.
+  "What's new" feed — but **only if its `year` is this calendar year or the
+  last one** (decided 2027-01-01; resolved at build time via
+  `new Date().getFullYear()`, so it auto-rolls on the next deploy each year).
+  The feed is capped at 8 items, with one heading per year, newest year first.
+  Within a year, talks sort newest first by `date` (ISO, month precision is
+  fine: `"2026-12"`); undated talks go last, and awards follow the talks.
 - Adding an award → JSON in `src/content/awards/<slug>.json`. `year` is a
   string ("2026", "2026–2027", "2023, 2025"). Awards are **opt-in** for the
   homepage feed: set `"includeInFeed": true` to surface one (default is
   CV/research-record only). An opted-in award appears in What's new only when
-  its year span includes the current year, and it displays under the current
-  year (a "2026–2027" fellowship shows under 2026, not 2027).
+  its year span includes this year or last year. It shows once, under the
+  newer of the two that it includes (in 2027, a "2026–2027" fellowship shows
+  under 2027).
 - Adding a course → JSON in `src/content/teaching/<slug>.json`. `role` is one
   of `Adjunct Lecturer` (default) | `Instructor of Record` | `Teaching
   Assistant`; it renders in a muted meta line beneath the title as

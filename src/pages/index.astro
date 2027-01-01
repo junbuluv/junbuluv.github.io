@@ -21,38 +21,40 @@ type FeedItem = {
   year: number;
 };
 
-// "What's new" is scoped to the current calendar year only. Resolved at build
+// "What's new" covers this calendar year and the last one. Resolved at build
 // time, so the feed auto-rolls each year without a code change.
 const currentYear = new Date().getFullYear();
+const feedYears = [currentYear, currentYear - 1];
 
 // All 4-digit years mentioned in a string ("2026–2027" → [2026, 2027]). An
-// award counts as current if its span includes the current year.
+// award is in the feed if its span includes one of the feed years.
 const yearsIn = (year: string) => (year.match(/\d{4}/g) ?? []).map(Number);
 
 // Brown bags are internal/departmental and don't belong in a public "What's
 // new" feed; they still appear on the research page under each paper.
 const isBrownBag = (venue: string) => /brown\s*bag/i.test(venue);
 
-const feed: FeedItem[] = [
-  ...presentations
-    .filter((p) => !isBrownBag(p.data.venue) && p.data.year === currentYear)
-    // Newest first by ISO `date`; undated talks sort last. Awards follow talks.
-    .sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? ''))
-    .map<FeedItem>((p) => ({
-      type: 'Presentation',
-      text: p.data.note ? `${p.data.venue} (${p.data.note})` : p.data.venue,
-      year: currentYear,
-    })),
-  ...awards
-    .filter((a) => a.data.includeInFeed && yearsIn(a.data.year).includes(currentYear))
-    .map<FeedItem>((a) => ({
-      type: 'Award',
-      // Group under the current year even when the award spans into the next
-      // (e.g. a 2026–2027 fellowship shows under 2026, not as a lone 2027).
-      text: a.data.name,
-      year: currentYear,
-    })),
-].slice(0, 8);
+const feed: FeedItem[] = feedYears
+  .flatMap((year) => [
+    ...presentations
+      .filter((p) => !isBrownBag(p.data.venue) && p.data.year === year)
+      // Newest first by ISO `date`; undated talks sort last. Awards follow talks.
+      .sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? ''))
+      .map<FeedItem>((p) => ({
+        type: 'Presentation',
+        text: p.data.note ? `${p.data.venue} (${p.data.note})` : p.data.venue,
+        year,
+      })),
+    ...awards
+      // An award spanning both feed years shows once, under the newer one.
+      .filter(
+        (a) =>
+          a.data.includeInFeed &&
+          feedYears.find((y) => yearsIn(a.data.year).includes(y)) === year
+      )
+      .map<FeedItem>((a) => ({ type: 'Award', text: a.data.name, year })),
+  ])
+  .slice(0, 8);
 
 // Group the feed by year while preserving sort order.
 const byYear = new Map<number, FeedItem[]>();

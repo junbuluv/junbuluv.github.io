@@ -37,7 +37,7 @@ The research page and the feed are independent: `research.astro` reads the
 **paper's embedded `presentations` array**, not the `presentations`
 collection. When a talk is relevant to both, the venue string must be updated
 in **both** the paper JSON and the collection file. The feed only surfaces
-talks whose `year` equals the current calendar year (resolved at build time).
+talks whose `year` is this calendar year or the last one (resolved at build time).
 
 ## Venue formatting convention
 
@@ -119,7 +119,7 @@ failures.
 
 - Add a talk → JSON in `src/content/presentations/<slug>.json`
   (`venue`, `year`, `paper`). Venues containing "Brown Bag" are filtered from
-  the feed; only current-year talks appear.
+  the feed; only this year's and last year's talks appear.
 - Add/edit a paper's research-page venue list → its
   `src/content/papers/<slug>.json` `presentations[]` array.
 - After editing JSON, sanity-check it parses and rebuild the site:
@@ -158,7 +158,7 @@ branch). Steps:
 ## Quick audit checklist
 
 When asked to check consistency across CV + site:
-- Same talks present in CV, research page, and (if current-year) the feed?
+- Same talks present in CV, research page, and (if this year or last year) the feed?
 - Web abbreviated / CV full — and internally consistent within each surface?
 - Year format uniform across papers on the web?
 - Any venue in the CV's `Presentations` section but missing from a paper's
