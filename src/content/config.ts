@@ -14,6 +14,7 @@ const papers = defineCollection({
     coauthors: z.array(z.string()).optional(),
     url: z.string().url().optional(),
     urlLabel: z.string().optional().default('PDF'),
+    ssrn: z.string().url().optional(), // SSRN page, shown after the `url` link
     status: z.string().optional(), // e.g. "Revise & Resubmit"
     abstract: z.string().optional(), // work in progress may not have one yet
     presentations: z.array(z.string()).optional(),

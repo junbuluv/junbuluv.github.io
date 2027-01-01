@@ -108,7 +108,7 @@ Path aliases (`tsconfig.json`): `@components/*`, `@layouts/*`, `@content/*`,
 - Adding a paper → JSON in `src/content/papers/<slug>.json` with required
   `title`, `order`, and a `section` (`Job Market Paper` | `Working Papers`
   (default) | `Work in Progress`). Optional `abstract` (the toggle is hidden
-  when absent), `coauthors`, `url`, `urlLabel`, `status`, `presentations`
+  when absent), `coauthors`, `url`, `urlLabel`, `ssrn`, `status`, `presentations`
   (free-form strings). The research page reads
   this embedded `presentations` field, **not** the `presentations`
   collection — duplicate the venue string in both places when relevant.

@@ -61,18 +61,26 @@ const ldGraph = papers.map((p) => ({
           {section.papers.map((paper) => (
             <li class="card reveal text-[0.98rem] leading-relaxed">
               <strong>{paper.data.title}</strong>
+              {(paper.data.url || paper.data.ssrn) && <br />}
               {paper.data.url && (
-                <>
-                  <br />
-                  <a
-                    href={paper.data.url}
-                    target="_blank"
-                    rel="noopener"
-                    class="mt-1 inline-block text-[0.88rem]"
-                  >
-                    [{paper.data.urlLabel}]
-                  </a>
-                </>
+                <a
+                  href={paper.data.url}
+                  target="_blank"
+                  rel="noopener"
+                  class="mr-2 mt-1 inline-block text-[0.88rem]"
+                >
+                  [{paper.data.urlLabel}]
+                </a>
+              )}
+              {paper.data.ssrn && (
+                <a
+                  href={paper.data.ssrn}
+                  target="_blank"
+                  rel="noopener"
+                  class="mt-1 inline-block text-[0.88rem]"
+                >
+                  [SSRN]
+                </a>
               )}
               {paper.data.status && (
                 <em class="ml-2 text-ink-soft">&mdash; {paper.data.status}</em>
