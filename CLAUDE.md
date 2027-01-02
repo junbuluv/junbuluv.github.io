@@ -53,7 +53,8 @@ Path aliases (`tsconfig.json`): `@components/*`, `@layouts/*`, `@content/*`,
   title-only). Where the master only compresses detail that keeps the
   record accurate (exact semesters, a "poster" qualifier), keep the precise
   version. The public CV includes the master's citizenship line (decided
-  2026-09-30).
+  2026-09-30). Neither CV lists brown bag seminars; the research page still
+  does (decided 2027-01-02).
 - **Local CV with abstracts**: `npm run build:cv:abstracts` defines
   `\CVAbstracts` and builds `cv_abstracts.pdf` (gitignored, never
   published): the same CV plus the credit-guarantees abstract. That abstract
